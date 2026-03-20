@@ -14,12 +14,6 @@ const lenis = new Lenis({
     smooth: true,
 });
 
-function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
-
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((time) => {
     lenis.raf(time * 1000);
@@ -38,12 +32,16 @@ window.toggleBilling = function (type) {
         btnBiweekly.classList.add('text-forest');
         btnWeekly.classList.add('text-forest/50');
         btnWeekly.classList.remove('text-forest');
+        btnBiweekly.setAttribute('aria-pressed', 'true');
+        btnWeekly.setAttribute('aria-pressed', 'false');
     } else {
         slider.style.transform = 'translateX(0)';
         btnWeekly.classList.remove('text-forest/50');
         btnWeekly.classList.add('text-forest');
         btnBiweekly.classList.add('text-forest/50');
         btnBiweekly.classList.remove('text-forest');
+        btnWeekly.setAttribute('aria-pressed', 'true');
+        btnBiweekly.setAttribute('aria-pressed', 'false');
     }
 };
 
@@ -52,12 +50,8 @@ const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 10) {
         navbar.classList.add('nav-scrolled');
-        navbar.classList.remove('p-6');
-        navbar.classList.add('p-4');
     } else {
         navbar.classList.remove('nav-scrolled');
-        navbar.classList.add('p-6');
-        navbar.classList.remove('p-4');
     }
 });
 
