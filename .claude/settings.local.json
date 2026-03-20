@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(curl -s \"https://unsplash.com/s/photos/lawn-mowing\" -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36\")",
+      "WebFetch(domain:unsplash.com)",
+      "WebSearch",
+      "WebFetch(domain:api.unsplash.com)",
+      "WebFetch(domain:source.unsplash.com)",
+      "Bash(curl -sI \"https://images.unsplash.com/photo-YhxOrHGrQQc?q=80&w=800&auto=format&fit=crop\")"
+    ]
+  }
+}
